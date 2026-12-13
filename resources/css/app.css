@@ -1,0 +1,37 @@
+html,
+body,
+#app {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* Sliding sidebar highlight */
+.sider-menu {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+}
+
+.sider-menu .menu-indicator {
+    position: absolute;
+    border-radius: 6px;
+    transition:
+        top 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+        left 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+        width 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+        height 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Replace antd's static selected background with the sliding indicator. */
+.sider-menu:not(.is-collapsed) .ant-menu-item-selected {
+    background: transparent !important;
+}
+
+.sider-menu .ant-menu {
+    background: transparent !important;
+    position: relative;
+    z-index: 1;
+}
